@@ -1,0 +1,87 @@
+Build a complete, professional Flask web application called **"Food Choice Assistant"** using Python, HTML, CSS, and JavaScript.  
+It must run perfectly on Replit.
+
+🔐 USER SYSTEM
+- Login & Registration
+- Secure password hashing (no plain text passwords)
+- SQLite database to store users
+- Session-based authentication (protect all pages except login/register)
+- Logout option
+
+🍱 FOOD SELECTION
+- Page where the user selects foods grouped by categories:
+  Fruits, Vegetables, Proteins, Grains, Snacks
+- Save selected foods per user in SQLite
+- Users can update their selections anytime
+
+🍽 PERSONALIZED RECOMMENDATIONS
+- Recommendations page that generates meal suggestions based on the user's selected foods
+- Include meal names and short nutrition notes (non-medical)
+- Display results in attractive UI cards
+
+👤 PROFILE PAGE
+- Shows user info and saved food selections
+- User can edit food choices anytime
+
+📅 WEEKLY & MONTHLY MEAL PLANS
+- Auto-generate structured weekly and monthly meal plans based on selected foods
+- Weekly: 7 days × 3 meals/day (breakfast, lunch, dinner)
+- Monthly: Plan for 4 weeks using the meal rotation pattern
+- Each time user visits these pages, plans are auto-generated fresh (no need to store in DB)
+- Allow the user to regenerate plans with a button
+
+🧭 NAVIGATION
+Navbar visible on all logged-in pages:
+Home | Food Selection | Recommendations | Weekly Plan | Monthly Plan | Profile | About | Logout
+
+🎨 UI / DESIGN REQUIREMENTS
+- Professional, modern, responsive UI
+- Pastel / mint / teal / blue gradient theme
+- Rounded cards, drop shadows, hover animations
+- Clean typography and spacing
+- Mobile-friendly layout
+- Footer on all pages
+
+📁 PROJECT STRUCTURE
+food_choice_app/
+│ app.py
+│ requirements.txt
+│ database.db (auto-create)
+│ /static
+│   ├ styles.css
+│   └ script.js
+│ /templates
+│   ├ base.html (shared layout with navbar + footer)
+│   ├ login.html
+│   ├ register.html
+│   ├ index.html
+│   ├ food.html
+│   ├ recommendations.html
+│   ├ weekly.html
+│   ├ monthly.html
+│   ├ profile.html
+│   └ about.html
+
+⚙ BACKEND REQUIREMENTS
+- Flask routes:
+  "/", "/login", "/register", "/logout",
+  "/food", "/recommendations",
+  "/weekly", "/monthly", "/profile", "/about"
+- Meals and nutritional descriptions stored using Python lists/dictionaries (no external API)
+- Weekly and monthly plans must be dynamically generated based on selected foods
+
+🧾 CODE QUALITY
+- All files must be provided
+- Comment code for readability
+- No external APIs required
+
+▶ REPLIT LAUNCH SETTINGS
+- requirements.txt must include:
+  flask
+  werkzeug
+- Use:
+  `if __name__ == '__main__': app.run(host="0.0.0.0", port=5000)`
+  so the project runs on Replit without changes
+
+🎯 FINAL EXPECTATION
+Deliver a fully working Flask website with login, personalized food choices, recommendations, weekly and monthly meal plans, profile editing, and a clean, professional UI — ready to run immediately on Replit with no missing parts.

@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
-    {% if session.user_id %}
+    {% if 'user_id' in session %}
     <nav class="navbar">
         <div class="nav-container">
             <div class="nav-brand">🍽️ Food Choice Assistant</div>

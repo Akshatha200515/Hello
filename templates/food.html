@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Food Selection - Food Choice Assistant{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>🍱 Select Your Favorite Foods</h1>
+    <p>Choose foods from each category to personalize your meal plans</p>
+</div>
+
+<div class="container">
+    <form method="POST" action="{{ url_for('food') }}" class="food-form">
+        {% for category, items in food_database.items() %}
+        <div class="category-section">
+            <h2 class="category-title">{{ category }}</h2>
+            <div class="food-grid">
+                {% for food in items %}
+                <div class="food-item">
+                    <input type="checkbox" 
+                           id="{{ food.name }}" 
+                           name="foods" 
+                           value="{{ food.name }}"
+                           {% if food.name in user_selections %}checked{% endif %}>
+                    <label for="{{ food.name }}" class="food-label">
+                        <div class="food-name">{{ food.name }}</div>
+                        <div class="food-nutrition">{{ food.nutrition }}</div>
+                    </label>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-large">Save My Selections</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Recommendations - Food Choice Assistant{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>💡 Your Personalized Meal Recommendations</h1>
+    <p>Based on your selected favorite foods</p>
+</div>
+
+<div class="container">
+    {% if recommendations %}
+    <div class="recommendations-grid">
+        {% for rec in recommendations %}
+        <div class="recommendation-card">
+            <h3 class="rec-title">{{ rec.meal }}</h3>
+            <div class="rec-ingredients">
+                <strong>Ingredients:</strong> {{ rec.ingredients }}
+            </div>
+            <div class="rec-nutrition">
+                <strong>Nutrition Note:</strong> {{ rec.nutrition }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>No recommendations yet. Please select your favorite foods first!</p>
+        <a href="{{ url_for('food') }}" class="btn btn-primary">Select Foods</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

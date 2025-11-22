@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Weekly Meal Plan - Food Choice Assistant{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📅 Your Weekly Meal Plan</h1>
+    <p>Personalized 7-day meal schedule</p>
+    <button onclick="location.reload()" class="btn btn-secondary">Regenerate Plan</button>
+</div>
+
+<div class="container">
+    {% if weekly_plan %}
+    <div class="weekly-plan">
+        {% for day_plan in weekly_plan %}
+        <div class="day-card">
+            <h3 class="day-title">{{ day_plan.day }}</h3>
+            <div class="meals">
+                <div class="meal-item">
+                    <div class="meal-type">🌅 Breakfast</div>
+                    <div class="meal-desc">{{ day_plan.breakfast }}</div>
+                </div>
+                <div class="meal-item">
+                    <div class="meal-type">☀️ Lunch</div>
+                    <div class="meal-desc">{{ day_plan.lunch }}</div>
+                </div>
+                <div class="meal-item">
+                    <div class="meal-type">🌙 Dinner</div>
+                    <div class="meal-desc">{{ day_plan.dinner }}</div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>Please select your favorite foods to generate a meal plan!</p>
+        <a href="{{ url_for('food') }}" class="btn btn-primary">Select Foods</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Food Choice Assistant{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>👤 Your Profile</h1>
+    <p>View and manage your account information</p>
+</div>
+
+<div class="container">
+    <div class="profile-section">
+        <div class="profile-card">
+            <h2>Account Information</h2>
+            <div class="profile-info">
+                <div class="info-row">
+                    <strong>Username:</strong> {{ username }}
+                </div>
+                <div class="info-row">
+                    <strong>Email:</strong> {{ email if email else 'Not provided' }}
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <h2>Your Food Selections</h2>
+            {% if foods_by_category %}
+            <div class="selections-list">
+                {% for category, foods in foods_by_category.items() %}
+                <div class="selection-category">
+                    <h3>{{ category }}</h3>
+                    <ul>
+                        {% for food in foods %}
+                        <li>{{ food }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+            </div>
+            <a href="{{ url_for('food') }}" class="btn btn-secondary">Edit Food Selections</a>
+            {% else %}
+            <p>You haven't selected any foods yet.</p>
+            <a href="{{ url_for('food') }}" class="btn btn-primary">Select Foods Now</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

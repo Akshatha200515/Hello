@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Food Choice Assistant{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <h1 class="hero-title">Welcome, {{ username }}! 👋</h1>
+    <p class="hero-subtitle">Your personal food choice and meal planning assistant</p>
+</div>
+
+<div class="container">
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🍎</div>
+            <h3>Select Your Foods</h3>
+            <p>Choose from a variety of healthy foods across different categories</p>
+            <a href="{{ url_for('food') }}" class="btn btn-secondary">Get Started</a>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">💡</div>
+            <h3>Get Recommendations</h3>
+            <p>Receive personalized meal suggestions based on your selections</p>
+            <a href="{{ url_for('recommendations') }}" class="btn btn-secondary">View Now</a>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">📅</div>
+            <h3>Weekly Meal Plan</h3>
+            <p>Auto-generated weekly meal plans for all 7 days</p>
+            <a href="{{ url_for('weekly') }}" class="btn btn-secondary">See Plan</a>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">📆</div>
+            <h3>Monthly Overview</h3>
+            <p>Complete monthly meal planning for better nutrition</p>
+            <a href="{{ url_for('monthly') }}" class="btn btn-secondary">View Calendar</a>
+        </div>
+    </div>
+
+    <div class="info-section">
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h4>Select Foods</h4>
+                <p>Pick your favorite foods from various categories</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h4>Get Personalized Plans</h4>
+                <p>Receive custom meal recommendations and plans</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h4>Enjoy Healthy Eating</h4>
+                <p>Follow your plan and maintain a balanced diet</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
